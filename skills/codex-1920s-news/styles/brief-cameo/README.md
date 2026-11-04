@@ -53,6 +53,7 @@
 - [demo.html](demo.html)：12 秒确定性静音交互小样，只有代码绘制的虚构主持标志和新闻示意，不加载在线资源。
 - [check.mjs](check.mjs)：借用调用者已有 Lemo/Chromium，检查实际 Canvas 像素、边界时窗、重复渲染和异常输入。
 - [pitfalls.md](pitfalls.md)：本风格提炼的通用故障及处理边界。
+- [production-notes-202611.md](production-notes-202611.md)：每日群聊的选题取舍、趣味与事实归属，以及腾讯云短文本分段合成和真实播放下载验证经验。
 - [VALIDATION.md](VALIDATION.md)：公开小样实际验证范围。
 
 可用已有静态 HTTP 服务打开本目录的 `demo.html`。需要本地服务时：
