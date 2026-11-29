@@ -1,9 +1,5 @@
-# Repository routing
+# 仓库维护
 
-This repository contains two independent workflows. Respect the user-selected host or version; do not merge their production defaults.
+制作步骤统一维护在 [1920s 新闻联播 Skill](skills/codex-1920s-news/SKILL.md)。根目录与 WorkBuddy 入口指向同一规范。收到跨宿主变更时，更新这份规范及实际受影响的脚本和示例。
 
-- Claude / original workflow: root `SKILL.md`, `references/`, and `templates/`.
-- Codex workflow: `skills/codex-1920s-news/SKILL.md` and resources inside that directory.
-- Do not change one version's instructions while updating the other unless the user requests both.
-- Current user instructions override either version. Shared maintenance rules do not impose either workflow's defaults on the other.
-- Keep private source chats and media out of public releases. Report actual checks and unverified boundaries honestly.
+公开补丁只收录通用方法、通用代码和虚构示例。真实聊天、实拍照片、音轨、成片、身份映射、账号和本机配置留在本地。提交前核对待提交文件与内容，保留原许可与归属。技术、内容、画面与完整听审按实际证据记录。

@@ -1,0 +1,38 @@
+{
+  "stories": [
+    {
+      "id": "workbench",
+      "line_ids": [
+        "A0"
+      ],
+      "events": [
+        {
+          "id": "a",
+          "subject": "甲",
+          "object": "试用表单工具并自述节省的步骤",
+          "source_ids": [
+            "demo-01"
+          ]
+        }
+      ],
+      "links": []
+    },
+    {
+      "id": "showcase",
+      "line_ids": [
+        "B0"
+      ],
+      "events": [
+        {
+          "id": "b",
+          "subject": "乙",
+          "object": "展示纸模小车",
+          "source_ids": [
+            "demo-02"
+          ]
+        }
+      ],
+      "links": []
+    }
+  ]
+}

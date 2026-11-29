@@ -1,0 +1,50 @@
+{
+  "basis": "fictional_fixture",
+  "fps": 24,
+  "voice_start": 3,
+  "voice_duration": 10,
+  "cues": [
+    {
+      "id": "H0-0",
+      "line": "H0",
+      "text": "欢迎收看本期快报。",
+      "t0": 0,
+      "t1": 1.4
+    },
+    {
+      "id": "A0-0",
+      "line": "A0",
+      "text": "周末，甲试用了 Lantern Bot。",
+      "t0": 1.4,
+      "t1": 4
+    },
+    {
+      "id": "A0-1",
+      "line": "A0",
+      "text": "她说少填了两次表。",
+      "t0": 4,
+      "t1": 6.5
+    },
+    {
+      "id": "B0-0",
+      "line": "B0",
+      "text": "另一头，乙晒出纸模小车。",
+      "t0": 6.5,
+      "t1": 8.5
+    },
+    {
+      "id": "F0-0",
+      "line": "F0",
+      "text": "我们下期见。",
+      "t0": 8.5,
+      "t1": 10
+    }
+  ],
+  "joins": [
+    {
+      "next_cue": "B0-0",
+      "before_end": 6,
+      "after_start": 6.4
+    }
+  ]
+}
