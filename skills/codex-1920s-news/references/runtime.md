@@ -9,6 +9,12 @@
 - `timing.json` 保存解码旁白的 `voice_duration`、画面时钟上的 `voice_start`，以及相对旁白母带的逐屏 `cues`（`id, line, text, t0, t1`）。有可信语音时间戳时从实际波形和字词对齐得到；若 ASR 吃掉首语，用无前文短窗口回核音频，修正 cue 后继续。
 - 跨请求切镜可在 `joins` 提供 `next_cue, before_end, after_start`，均来自实际母带，脚本取两端之间的中点同步两屏。没有实测的接缝留空；不能把暂停修到发声中。真实工程写 `basis: measured_voice`。示例写 `fictional_fixture`，使用模拟时刻检验契约。
 - 最终 `timeline.json` 为统一节目时钟。旁白、镜头、字幕、角色、配乐和结束点共享这套时间。Canvas 和 SRT 都使用同一份 `cues`；素材换图但时钟未改时，重新绑定成片 hash。
+- 检查导出音轨时，以最终文件为输入。只换画面时可分别对新旧视频运行以下命令，配合核对音轨起点、时长、字幕和时钟是否一致：
+
+```sh
+ffmpeg -v error -xerror -i <delivery.mp4> -map 0:a:0 -c:a pcm_s32le -f hash -hash sha256 -
+ffprobe -v error -select_streams a:0 -show_entries stream=start_time,duration,sample_rate,channel_layout -of json <delivery.mp4>
+```
 
 在 Skill 目录执行这组命令可验证虚构样本：
 

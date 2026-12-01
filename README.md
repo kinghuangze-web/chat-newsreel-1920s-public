@@ -8,7 +8,9 @@
 2. 让 Agent 读取[制作 Skill](skills/codex-1920s-news/SKILL.md)，按本期事实安排选题、配音、画面和验收。
 3. 按[开工与交付指南](docs/TUTORIAL.md)核对原话、关键画面和最终听感。
 
-Codex 可安装整个 `skills/codex-1920s-news/` 目录并调用 `$codex-1920s-news`。Claude Code、WorkBuddy 或其他 Agent 在完整仓库内使用同一入口。根目录和 WorkBuddy 旧入口提供导航。渲染需要另备 [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar) 运行时及获授权的字体、配音、配乐和素材。
+Codex 可安装整个 `skills/codex-1920s-news/` 目录并调用 `$codex-1920s-news`。Claude Code、WorkBuddy 和其他支持 Skill 的 Agent 读取同一份[制作规范](skills/codex-1920s-news/SKILL.md)。渲染使用 [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar)，字体、配音、配乐和素材由制作人提供。
+
+配音接入见[腾讯云官方 Python SDK 两包与音频处理](skills/codex-1920s-news/references/audio.md)。已有真实照片时，用它支持对应镜头，再从实际 1080p 成片核对画面。只换图可以保留原音轨和字幕时钟，复核方式见[验收](skills/codex-1920s-news/references/acceptance.md)。
 
 ## 自检
 

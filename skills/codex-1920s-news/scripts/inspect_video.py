@@ -8,6 +8,7 @@ from pathlib import Path
 import re
 import struct
 import subprocess
+from tempfile import TemporaryDirectory
 
 
 COLOR = {"color_range": "tv", "color_space": "bt709",
@@ -143,21 +144,25 @@ def sample_frames(video, directory, report, timeline):
     frame_ids = sorted({math.floor(max(0, min(last, t)) * fps + 1e-7) for t in times})
     if not frame_ids:
         return []
-    # Bound FFmpeg expression depth as well as Windows argument length.
-    batch_size = 32
-    for offset in range(0, len(frame_ids), batch_size):
-        batch = frame_ids[offset:offset + batch_size]
-        expression = "+".join(f"eq(n,{index})" for index in batch)
-        run(["ffmpeg", "-y", "-v", "error", "-xerror", "-i", str(video),
-             "-vf", f"select='{expression}'", "-fps_mode", "passthrough", "-threads:v", "1",
-             "-start_number", str(offset + 1), "-frames:v", str(len(batch)),
-             str(directory / "%05d.png")])
     samples = []
-    for i, frame in enumerate(frame_ids, start=1):
-        file = directory / f"{i:05d}.png"
-        if not file.is_file():
-            raise RuntimeError(f"missing review sample {i}")
-        samples.append({"time": frame / fps, "file": str(file.resolve())})
+    # Validate fresh samples before publishing them to the review directory.
+    with TemporaryDirectory(dir=directory) as scratch:
+        staging = Path(scratch)
+        batch_size = 32
+        for offset in range(0, len(frame_ids), batch_size):
+            batch = frame_ids[offset:offset + batch_size]
+            expression = "+".join(f"eq(n,{index})" for index in batch)
+            run(["ffmpeg", "-v", "error", "-xerror", "-i", str(video),
+                 "-vf", f"select='{expression}'", "-fps_mode", "passthrough", "-threads:v", "1",
+                 "-start_number", str(offset + 1), "-frames:v", str(len(batch)),
+                 str(staging / "%05d.png")])
+        pending = [staging / f"{i:05d}.png" for i in range(1, len(frame_ids) + 1)]
+        for image in pending:
+            if not image.is_file() or image.stat().st_size == 0:
+                raise RuntimeError(f"missing review sample {image.name}")
+        for frame, image in zip(frame_ids, pending):
+            file = image.replace(directory / image.name)
+            samples.append({"time": frame / fps, "file": str(file.resolve())})
     return samples
 
 

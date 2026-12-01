@@ -6,11 +6,23 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = ROOT / "skills/codex-1920s-news/scripts"
 sys.path.insert(0, str(SCRIPTS))
-from inspect_video import inspect
+from inspect_video import inspect, sample_frames
+
+
+class ReviewSamples(unittest.TestCase):
+    def test_missing_fresh_frame_cannot_use_previous_output(self):
+        with tempfile.TemporaryDirectory() as directory:
+            images = Path(directory)
+            previous = images / "00001.png"
+            previous.write_bytes(b"previous render")
+            with patch("inspect_video.run"), self.assertRaisesRegex(RuntimeError, "00001.png"):
+                sample_frames(Path("fixture.mp4"), images, {"fps": 24, "frames": 1}, {})
+            self.assertEqual(previous.read_bytes(), b"previous render")
 
 
 @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"), "FFmpeg/FFprobe required")
