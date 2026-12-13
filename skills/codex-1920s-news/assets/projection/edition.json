@@ -1,0 +1,15 @@
+{
+  "title": "DAILY REEL",
+  "subtitle": "周末快报",
+  "date": "2026-06-06",
+  "shots": {
+    "workbench": {
+      "transition": "cut",
+      "footage": false
+    },
+    "showcase": {
+      "transition": "wipe",
+      "footage": false
+    }
+  }
+}

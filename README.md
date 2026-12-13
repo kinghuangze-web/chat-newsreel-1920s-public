@@ -1,21 +1,27 @@
 # 1920s 群聊新闻片
 
-把有授权的群聊、工作记录或社区动态做成一条有来源的 1920 年代风格新闻片。默认交付一份 1080p MP4，以及字幕、可编辑工程、分镜、出处映射和分项验收。
+让 Agent 把一段群聊做成黑白有声新闻片。探照灯扫过旋转地球，光圈一开，第一条新闻就上场。原图、视频和纸面动画随旁白切换，片尾在告别声中收光。
 
-## 使用
+![新闻片示例，依次为片头、工作台盖章和纸模小车](docs/preview.jpg)
 
-1. 准备经授权的聊天导出和可读取的素材，明确采集时区与窗口。
-2. 让 Agent 读取[制作 Skill](skills/codex-1920s-news/SKILL.md)，按本期事实安排选题、配音、画面和验收。
-3. 按[开工与交付指南](docs/TUTORIAL.md)核对原话、关键画面和最终听感。
+## 先看效果
 
-Codex 可安装整个 `skills/codex-1920s-news/` 目录并调用 `$codex-1920s-news`。Claude Code、WorkBuddy 和其他支持 Skill 的 Agent 读取同一份[制作规范](skills/codex-1920s-news/SKILL.md)。渲染使用 [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar)，字体、配音、配乐和素材由制作人提供。
-
-配音接入见[腾讯云官方 Python SDK 两包与音频处理](skills/codex-1920s-news/references/audio.md)。已有真实照片时，用它支持对应镜头，再从实际 1080p 成片核对画面。只换图可以保留原音轨和字幕时钟，复核方式见[验收](skills/codex-1920s-news/references/acceptance.md)。
-
-## 自检
+在仓库根目录运行，使用 Python 3.11 或更新版本。
 
 ```sh
-python -m unittest discover -s tests -v
+python skills/codex-1920s-news/scripts/build_projection.py --demo validation/reel
 ```
 
-仓库包含通用脚本、虚构 JSON 和可运行的 Canvas 组件示例。[验证记录](docs/VALIDATION.md)列出本版通过的检查。[运行契约](skills/codex-1920s-news/references/runtime.md)说明如何生成检查报告与 SRT，[发布范围](docs/PUBLIC_RELEASE.md)说明脱敏边界。[MIT 许可证](LICENSE)及 [Lemo 许可](skills/codex-1920s-news/licenses/LEMO-MIT.txt)保留原署名。
+用浏览器打开 `validation/reel/index.html`，即可循环播放约 13 秒的无声示例。要更换标题和镜头，把示例目录的三个源文件 `timeline.json`、`edition.json`、`scenes.js` 复制到新目录，修改后按[组装画面](skills/codex-1920s-news/references/runtime.md#组装画面)生成新页面。
+
+## 让 Agent 做一期
+
+把 [codex-1920s-news](skills/codex-1920s-news) 整个目录放进 Agent 的 Skills 目录。也可以让 Claude Code、WorkBuddy 或其他 Agent 直接读[制作规范](skills/codex-1920s-news/SKILL.md)。
+
+> 用 $codex-1920s-news 把附件里的周末群聊做成一期黑白新闻片。先通读记录选题，按原消息编号找出对应照片和视频。保留作者的原意和作品细节。用我提供的《渔舟唱晚》做配乐，片头听得清旋律，旁白开始后轻一些。交付一份 1080p MP4、字幕和可编辑工程。
+
+正式制作请提供有权使用的记录、原素材、旁白或配音服务、音乐和字体。角色可选。混音使用 NumPy 和 FFmpeg，视频渲染使用 [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar)。配乐录音、人物形象和语音服务需自行准备。
+
+[工程与命令](skills/codex-1920s-news/references/runtime.md) · [画面](skills/codex-1920s-news/references/production.md) · [配音与混音](skills/codex-1920s-news/references/audio.md) · [成片检查](skills/codex-1920s-news/references/acceptance.md)
+
+[MIT](LICENSE) · [Lemo-Opuscar 许可](skills/codex-1920s-news/licenses/LEMO-MIT.txt)

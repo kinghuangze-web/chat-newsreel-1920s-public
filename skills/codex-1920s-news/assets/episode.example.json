@@ -2,7 +2,7 @@
   "lines": [
     {
       "id": "H0",
-      "scene": "host",
+      "scene": "workbench",
       "text": "欢迎收看本期快报。",
       "say": "欢迎收看本期快报。",
       "source_ids": []
@@ -27,7 +27,7 @@
     },
     {
       "id": "F0",
-      "scene": "closing",
+      "scene": "showcase",
       "text": "我们下期见。",
       "say": "我们下期见。",
       "source_ids": []

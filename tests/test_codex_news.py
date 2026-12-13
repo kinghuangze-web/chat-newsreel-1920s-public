@@ -31,7 +31,7 @@ class ProductionClock(unittest.TestCase):
         self.assertEqual(timeline["duration_basis"], "fictional_fixture")
         self.assertEqual(timeline["cues"][2]["t1"], 9.2)
         self.assertEqual(timeline["cues"][3]["t0"], 9.2)
-        self.assertEqual(timeline["secs"][3]["t0"], 9.2)
+        self.assertEqual(next(s["t0"] for s in timeline["secs"] if s["id"] == "showcase"), 9.2)
         self.assertEqual(timeline["request_joins"], [{"next_cue": "B0-0", "t": 9.2}])
         self.assertLess(timeline["dur"] - 13, .3)
         self.assertIn("00:00:09,200 --> 00:00:11,500", render(self.episode, timeline, self.editorial))
